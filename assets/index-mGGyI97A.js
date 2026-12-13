@@ -631,7 +631,7 @@ const VI=[["path",{d:"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 
 const MI=[["path",{d:"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",key:"uqj9uw"}],["line",{x1:"22",x2:"16",y1:"9",y2:"15",key:"1ewh16"}],["line",{x1:"16",x2:"22",y1:"9",y2:"15",key:"5ykzw1"}]],mI=mh("volume-x",MI);
 
 function kM(){
-  const n=hh(5);
+  const n=hh(5),[live,setLive]=E.useState(!1);
   return z.jsxs("section",{
     className:"relative px-6 py-24",
     children:[
@@ -655,11 +655,98 @@ function kM(){
           }),
           z.jsx(zn,{
             delay:.08,
-            children:z.jsx(st.div,{
+            children:z.jsxs(st.div,{
               ref:n.ref,style:n.style,
-              className:"overflow-hidden rounded-[1.75rem] shadow-[0_24px_60px_rgba(60,45,30,0.1)] ring-1 ring-[rgba(26,24,20,0.1)]",
+              className:"relative overflow-hidden rounded-[2rem] bg-[#fffaf4]/70 shadow-[0_24px_60px_rgba(60,45,30,0.09)] ring-1 ring-[rgba(26,24,20,0.09)]",
               whileHover:{scale:1.01},transition:{duration:.45,ease:[.22,1,.36,1]},
-              children:z.jsx("iframe",{title:"Wedding venue map",src:SM,className:"h-64 w-full saturate-[0.85] contrast-[1.02] sm:h-72",loading:"lazy",referrerPolicy:"no-referrer-when-downgrade"})
+              children:[
+                live?z.jsx("iframe",{
+                  title:"Wedding venue map",
+                  src:SM,
+                  className:"h-64 w-full sm:h-72",
+                  style:{border:0,filter:"sepia(0.42) saturate(0.55) contrast(0.95) brightness(1.03)"},
+                  loading:"lazy",
+                  referrerPolicy:"no-referrer-when-downgrade"
+                }):z.jsxs("a",{
+                  href:bM,target:"_blank",rel:"noreferrer",
+                  "aria-label":`Open ${ft.venue.name} on Google Maps`,
+                  className:"group relative block h-64 w-full overflow-hidden sm:h-72",
+                  style:{background:"linear-gradient(145deg, #f7f2e9 0%, #efe6d7 55%, #f5efe4 100%)"},
+                  children:[
+                    /* Archival vector map lines matching Anamangad road & contours */
+                    z.jsxs("svg",{
+                      viewBox:"0 0 440 280",
+                      preserveAspectRatio:"xMidYMid slice",
+                      className:"pointer-events-none absolute inset-0 h-full w-full",
+                      "aria-hidden":!0,
+                      children:[
+                        z.jsx("defs",{children:z.jsx("radialGradient",{id:"mapGlow",cx:"50%",cy:"48%",r:"52%",children:[z.jsx("stop",{offset:"0%",stopColor:"#ffffff",stopOpacity:"0.8"}),z.jsx("stop",{offset:"65%",stopColor:"#f3ede3",stopOpacity:"0.15"}),z.jsx("stop",{offset:"100%",stopColor:"#e8dcc9",stopOpacity:"0"})]})}),
+                        z.jsx("rect",{width:"440",height:"280",fill:"url(#mapGlow)"}),
+                        /* Subtle land blocks */
+                        z.jsx("path",{d:"M-10,165 C55,150 95,180 120,220 L140,290 L-10,290 Z",fill:"rgba(216,204,184,0.28)"}),
+                        z.jsx("path",{d:"M255,175 C305,155 365,170 450,195 L450,290 L245,290 Z",fill:"rgba(216,204,184,0.22)"}),
+                        /* Minor local lanes */
+                        z.jsx("path",{d:"M20,42 C80,68 115,52 168,96 M40,124 C95,112 130,132 175,148 M270,118 C320,104 358,124 415,108 M285,182 C335,170 375,188 428,176 M145,248 C172,218 205,212 248,236 M95,196 C125,188 148,200 175,218",fill:"none",stroke:"rgba(138,122,104,0.24)",strokeWidth:"1.35",strokeLinecap:"round"}),
+                        /* Main Anamangad highway & approach road */
+                        z.jsx("path",{d:"M212,-10 C226,48 286,92 452,162",fill:"none",stroke:"rgba(122,109,96,0.34)",strokeWidth:"5.5",strokeLinecap:"round"}),
+                        z.jsx("path",{d:"M212,-10 C226,48 286,92 452,162",fill:"none",stroke:"rgba(255,250,244,0.65)",strokeWidth:"1.5",strokeDasharray:"5 5"}),
+                        z.jsx("path",{d:"M246,44 C236,96 226,138 205,186 C188,224 162,254 134,290",fill:"none",stroke:"rgba(122,109,96,0.32)",strokeWidth:"3.2",strokeLinecap:"round"}),
+                        /* Concentric distance rings around venue */
+                        z.jsx("circle",{cx:"220",cy:"128",r:"42",fill:"none",stroke:"rgba(26,24,20,0.09)",strokeWidth:"1",strokeDasharray:"3 4"}),
+                        z.jsx("circle",{cx:"220",cy:"128",r:"82",fill:"none",stroke:"rgba(26,24,20,0.055)",strokeWidth:"1"}),
+                        /* Minimalist compass rose top-right */
+                        z.jsxs("g",{transform:"translate(392,42)",opacity:"0.45",children:[
+                          z.jsx("circle",{r:"14",fill:"none",stroke:"#6e6256",strokeWidth:"0.8"}),
+                          z.jsx("path",{d:"M0,-11 L2.4,0 L0,11 L-2.4,0 Z",fill:"#6e6256"}),
+                          z.jsx("path",{d:"M-11,0 L0,-2.4 L11,0 L0,2.4 Z",fill:"none",stroke:"#6e6256",strokeWidth:"0.8"}),
+                          z.jsx("text",{x:"0",y:"-17",textAnchor:"middle",fill:"#6e6256",fontSize:"7",letterSpacing:"1.5",fontFamily:"Cormorant Garamond, Georgia, serif",children:"N"})
+                        ]})
+                      ]
+                    }),
+                    /* Hairline inner border matching Ceremony card */
+                    z.jsx("div",{className:"pointer-events-none absolute inset-3 rounded-[1.45rem] ring-1 ring-[rgba(26,24,20,0.08)]"}),
+                    /* Subtle road label */
+                    z.jsx("span",{
+                      className:"pointer-events-none absolute left-6 top-5 font-display text-[11px] italic tracking-wide text-[#7a6d60]",
+                      children:"Anamangad · Malappuram"
+                    }),
+                    /* Center venue pin & badge */
+                    z.jsxs("div",{
+                      className:"relative z-10 flex h-full flex-col items-center justify-center px-6 text-center",
+                      children:[
+                        z.jsxs("div",{
+                          className:"relative flex items-center justify-center",
+                          children:[
+                            z.jsx("span",{
+                              className:"pointer-events-none absolute left-1/2 top-1/2 h-14 w-14 rounded-full bg-[#1a1814]/10",
+                              style:{animation:"halo-breathe 3.8s ease-in-out infinite"}
+                            }),
+                            z.jsx("div",{
+                              className:"relative flex h-10 w-10 items-center justify-center rounded-full bg-[#1a1814] text-[#f6f0e6] shadow-[0_10px_24px_rgba(40,30,20,0.22)] transition-transform duration-500 group-hover:-translate-y-1",
+                              children:z.jsx(qM,{size:17})
+                            })
+                          ]
+                        }),
+                        z.jsxs("div",{
+                          className:"mt-3 rounded-2xl border border-[#1a1814]/10 bg-[#fffaf4]/90 px-4 py-2 shadow-[0_10px_28px_rgba(60,45,30,0.08)]",
+                          style:{backdropFilter:"blur(6px)",WebkitBackdropFilter:"blur(6px)"},
+                          children:[
+                            z.jsx("p",{className:"font-display text-lg leading-tight text-[#1a1814]",children:ft.venue.name}),
+                            z.jsx("p",{className:"mt-0.5 text-[10px] uppercase tracking-[0.24em] text-[#7a6d60]",children:"Tap to view in Maps ↗"})
+                          ]
+                        })
+                      ]
+                    })
+                  ]
+                }),
+                z.jsx("button",{
+                  type:"button",
+                  onClick:e=>{e.preventDefault();e.stopPropagation();setLive(v=>!v)},
+                  style:{position:"absolute",bottom:"1.15rem",right:"1.15rem",zIndex:20,backgroundColor:"rgba(255,250,244,0.88)",border:"1px solid rgba(26,24,20,0.14)",backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)"},
+                  className:"rounded-full px-3 py-1 text-[9px] uppercase tracking-[0.2em] text-[#4a4036] transition-colors hover:bg-white",
+                  children:live?"Card view":"Live map"
+                })
+              ]
             })
           }),
           z.jsxs(zn,{
