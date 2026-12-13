@@ -753,5 +753,5 @@ function ZM(){
     ]
   });
 }
-function PM(){return z.jsx(o2,{children:z.jsx(N0,{path:"/",element:z.jsx(ZM,{})})})}
+function PM(){return z.jsx(o2,{children:z.jsx(N0,{path:"*",element:z.jsx(ZM,{})})})}
 ob.createRoot(document.getElementById("root")).render(z.jsx(E.StrictMode,{children:z.jsx(O2,{children:z.jsx(PM,{})})}));
