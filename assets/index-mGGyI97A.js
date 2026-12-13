@@ -483,8 +483,8 @@ function DM(){
             className:"mt-10 flex flex-col items-center gap-1 text-center",
             children:[
               z.jsx("p",{className:"text-[10px] uppercase tracking-[0.34em] text-[#8a7a68]",children:ft.groomsParents.label}),
-              z.jsx("p",{className:"mt-1 font-display text-xl text-[#1a1814]",children:ft.groomsParents.names}),
-              z.jsx("p",{className:"text-[12px] tracking-wide text-[#5c5146]",children:ft.groomsParents.address})
+              z.jsx("p",{className:"mt-1 font-display text-2xl font-medium text-[#1a1814]",children:ft.groomsParents.names}),
+              z.jsx("p",{className:"parents-addr-serif",children:ft.groomsParents.address})
             ]
           })
         ]
@@ -493,16 +493,15 @@ function DM(){
         className:"couples-detail-grid",
         children:ft.couples.map((c,idx)=>z.jsxs(zn,{
           delay:.12+idx*.08,
-          className:"relative overflow-hidden rounded-[1.75rem] bg-[#fffaf4]/70 px-6 py-8 text-center shadow-[0_24px_60px_rgba(60,45,30,0.06)] ring-1 ring-[rgba(26,24,20,0.08)]",
+          className:"couple-card ring-1 ring-[rgba(26,24,20,0.08)]",
           children:[
-            z.jsx("div",{className:"pointer-events-none absolute inset-3 rounded-[1.35rem] ring-1 ring-[rgba(26,24,20,0.06)]"}),
-            z.jsx("p",{className:"text-[10px] uppercase tracking-[0.35em] text-[#8a7a68]",children:idx===0?"Couple I":"Couple II"}),
-            z.jsx("h3",{className:"mt-3 font-display text-2xl font-medium text-[#1a1814]",children:c.groomFull}),
+            z.jsx("div",{className:"couple-card-inner"}),
+            z.jsx("h3",{className:"font-display text-2xl font-medium text-[#1a1814]",children:c.groomFull}),
             z.jsx("p",{className:"my-1 font-script text-2xl text-[#8a7a68]",children:"with"}),
             z.jsx("h3",{className:"font-display text-2xl font-medium text-[#1a1814]",children:c.brideFull}),
-            z.jsx("div",{className:"mx-auto my-4 h-px w-14 bg-[#1a1814]/15"}),
-            z.jsx("p",{className:"text-[12px] leading-relaxed text-[#4a4036]",children:c.brideParents}),
-            z.jsx("p",{className:"mt-1 text-[12px] leading-relaxed text-[#6e6256]",children:c.brideAddress})
+            z.jsx("div",{className:"couple-card-divider"}),
+            z.jsx("p",{className:"parents-name-serif",children:c.brideParents}),
+            z.jsx("p",{className:"parents-addr-serif",children:c.brideAddress})
           ]
         },c.id||idx))
       })
