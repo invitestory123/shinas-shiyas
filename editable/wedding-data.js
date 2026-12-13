@@ -92,6 +92,12 @@ window.WEDDING_DATA = {
     events: true,
     venue: true,
     countdown: true,
+    music: true,
+  },
+
+  music: {
+    src: "./editable/assets/bgm.mp3",
+    title: "Love Story — ViOLiNiA",
   },
 
   images: {

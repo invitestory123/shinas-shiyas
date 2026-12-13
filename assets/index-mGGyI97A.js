@@ -52,7 +52,8 @@ const ft={
   },
   events:_iw.events??[{name:"Nikah & Reception",icon:"heart",date:"Sunday, 17th January 2027",dayLabel:"Sunday",dayNum:"17",monthLabel:"January 2027",time:"Nikah @ 10:00 AM",subTime:"Reception · 11:00 AM – 2:00 PM",venue:"Zaad Convention Centre, Anamangad",note:"Two sacred unions, one blessed gathering — join us in prayer, warmth, and celebration."}],
   program:_iw.program??[{name:"Nikah Ceremony",time:"10:00 AM"},{name:"Dua & Blessings",time:"10:45 AM"},{name:"Wedding Reception",time:"11:00 AM – 2:00 PM"}],
-  sections:_iw.sections??{events:!0,venue:!0,countdown:!0},
+  sections:_iw.sections??{events:!0,venue:!0,countdown:!0,music:!0},
+  music:_iw.music??{src:"./editable/assets/bgm.mp3",title:"Love Story — ViOLiNiA"},
   images:{
     couple:_iwi.couple??_iw.coupleImage??"./editable/assets/layer-couple.png",
     couple1:_iwi.couple1??"./editable/assets/layer-couple-1.png",
@@ -626,6 +627,8 @@ const mh=(n,a)=>{const l=E.forwardRef(({className:o,...u},f)=>E.createElement(HM
 const UM=[["path",{d:"M16 19h6",key:"xwg31i"}],["path",{d:"M16 2v4",key:"4m81vk"}],["path",{d:"M19 16v6",key:"tddt3s"}],["path",{d:"M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5",key:"1glfrc"}],["path",{d:"M3 10h18",key:"8toen8"}],["path",{d:"M8 2v4",key:"1cmpym"}]],h0=mh("calendar-plus",UM);
 const YM=[["path",{d:"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",key:"1r0f0z"}],["circle",{cx:"12",cy:"10",r:"3",key:"ilqhr7"}]],qM=mh("map-pin",YM);
 const GM=[["polygon",{points:"3 11 22 2 13 21 11 13 3 11",key:"1ltx0t"}]],XM=mh("navigation",GM);
+const VI=[["path",{d:"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",key:"uqj9uw"}],["path",{d:"M16 9a5 5 0 0 1 0 6",key:"1q6k2b"}],["path",{d:"M19.364 18.364a9 9 0 0 0 0-12.728",key:"ijwkga"}]],vI=mh("volume-2",VI);
+const MI=[["path",{d:"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",key:"uqj9uw"}],["line",{x1:"22",x2:"16",y1:"9",y2:"15",key:"1ewh16"}],["line",{x1:"16",x2:"22",y1:"9",y2:"15",key:"5ykzw1"}]],mI=mh("volume-x",MI);
 
 function kM(){
   const n=hh(5);
@@ -726,6 +729,35 @@ function QM(){
 }
 function ZM(){
   const[n,a]=E.useState("closed");
+  const au=E.useRef(null),[bp,sbp]=E.useState(!1),wp=E.useRef(!1);
+  const startBgm=()=>{
+    const el=au.current;
+    if(!el||ft.sections.music===!1)return;
+    el.volume=.65;
+    el.play().then(()=>{sbp(!0),wp.current=!0}).catch(()=>{});
+  };
+  const toggleBgm=()=>{
+    const el=au.current;
+    if(!el)return;
+    if(el.paused){
+      el.volume=.65;
+      el.play().then(()=>{sbp(!0),wp.current=!0}).catch(()=>{});
+    }else{
+      el.pause();
+      sbp(!1);
+      wp.current=!1;
+    }
+  };
+  E.useEffect(()=>{
+    const onVis=()=>{
+      const el=au.current;
+      if(!el)return;
+      if(document.hidden){if(!el.paused){wp.current=!0;el.pause();sbp(!1)}}
+      else if(wp.current){el.play().then(()=>sbp(!0)).catch(()=>{})}
+    };
+    document.addEventListener("visibilitychange",onVis);
+    return()=>document.removeEventListener("visibilitychange",onVis);
+  },[]);
   return E.useEffect(()=>{
     const l=new gM({lerp:.085,smoothWheel:!0});
     let o=0;
@@ -736,6 +768,7 @@ function ZM(){
   z.jsxs("main",{
     className:"relative min-h-[100dvh] bg-[#f3ede3] text-[#1a1814]",
     children:[
+      ft.sections.music!==!1&&z.jsx("audio",{ref:au,src:ft.music?.src||"./editable/assets/bgm.mp3",loop:!0,preload:"auto"}),
       z.jsx(QM,{}),
       n==="open"&&z.jsx(AM,{count:16}),
       z.jsxs(st.div,{
@@ -749,7 +782,22 @@ function ZM(){
           z.jsx(KM,{})
         ]
       }),
-      z.jsx(u1,{children:n!=="open"&&z.jsx(TM,{onOpening:()=>a("opening"),onOpened:()=>a("open")})})
+      n!=="closed"&&ft.sections.music!==!1&&z.jsxs(st.button,{
+        type:"button",
+        onClick:toggleBgm,
+        initial:{opacity:0,y:12},
+        animate:{opacity:1,y:0},
+        transition:{delay:.6,duration:.6},
+        whileTap:{scale:.95},
+        "aria-label":bp?"Pause background music":"Play background music",
+        style:{position:"fixed",bottom:"1.25rem",right:"1.25rem",zIndex:45,backdropFilter:"blur(10px)",WebkitBackdropFilter:"blur(10px)",backgroundColor:"rgba(255,250,244,0.85)",border:"1px solid rgba(26,24,20,0.14)",boxShadow:"0 10px 28px rgba(40,30,20,0.12)"},
+        className:"inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] uppercase tracking-[0.22em] text-[#2c261f]",
+        children:[
+          bp?z.jsx(vI,{size:14}):z.jsx(mI,{size:14}),
+          z.jsx("span",{children:bp?"Music":"Paused"})
+        ]
+      }),
+      z.jsx(u1,{children:n!=="open"&&z.jsx(TM,{onOpening:()=>{startBgm();a("opening")},onOpened:()=>a("open")})})
     ]
   });
 }
