@@ -29,7 +29,7 @@ window.WEDDING_DATA = {
       brideParentsLabel: "Daughter of",
       brideParents: "Mr. Mohammed Shareef & Mrs. Raziya",
       brideAddress: "Cheerangan House, Indianoor, Kottakkal",
-      image: "./editable/assets/layer-couple-1.png?v=6",
+      image: "./editable/assets/layer-couple-1.png?v=7",
     },
     {
       id: "couple-2",
@@ -40,7 +40,7 @@ window.WEDDING_DATA = {
       brideParentsLabel: "Daughter of",
       brideParents: "Mr. Bishre & Mrs. Asmabi",
       brideAddress: "Avunhikkad House, Marayamangalam PO, Palakkad",
-      image: "./editable/assets/layer-couple-2.png?v=5",
+      image: "./editable/assets/layer-couple-2.png?v=7",
     },
   ],
 
@@ -103,14 +103,14 @@ window.WEDDING_DATA = {
   },
 
   images: {
-    couple: "./editable/assets/layer-couple.png?v=6",
-    couple1: "./editable/assets/layer-couple-1.png?v=6",
-    couple2: "./editable/assets/layer-couple-2.png?v=5",
+    couple: "./editable/assets/layer-couple.png?v=7",
+    couple1: "./editable/assets/layer-couple-1.png?v=7",
+    couple2: "./editable/assets/layer-couple-2.png?v=7",
     background: "./editable/assets/layer-01-background.png",
     shadows: "./editable/assets/layer-02-shadows.png",
     groom: "",
     bride: "",
     bouquet: "./editable/assets/layer-05-bouquet.png",
-    heroComposite: "./editable/assets/hero-composite.jpg?v=6",
+    heroComposite: "./editable/assets/hero-composite.jpg?v=7",
   },
 };
