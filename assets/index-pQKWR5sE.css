@@ -8,8 +8,9 @@
 .couple-card{position:relative;overflow:hidden;border-radius:1.75rem;background:rgba(255,250,244,0.72);padding:2.25rem 1.75rem;text-align:center;box-shadow:0 24px 60px rgba(60,45,30,0.06);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),0 24px 60px rgba(60,45,30,0.06)}
 .couple-card-inner{pointer-events:none;position:absolute;inset:0.7rem;border-radius:1.3rem;border:1px solid rgba(26,24,20,0.06)}
 .couple-card-divider{width:3.5rem;height:1px;margin:1rem auto;background:rgba(26,24,20,0.16)}
-.parents-name-serif{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;font-weight:500;line-height:1.4;letter-spacing:0.02em;color:#3d342c}
-.parents-addr-serif{margin-top:0.25rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:0.96rem;font-style:italic;line-height:1.45;letter-spacing:0.015em;color:#6e6256}
+.parents-eyebrow{font-family:'Outfit',sans-serif;font-size:0.6rem;font-weight:500;text-transform:uppercase;letter-spacing:0.32em;color:#8a7a68}
+.parents-name-serif{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.18rem;font-weight:600;line-height:1.35;letter-spacing:0.02em;color:#1a1814}
+.parents-addr-serif{margin-top:0.25rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.02rem;font-style:italic;font-weight:400;line-height:1.45;letter-spacing:0.015em;color:#5c5146}
 @media(min-width:640px){
   .hero-couples-stage{gap:2.5rem;padding:0 1.5rem}
   .hero-couple-col{max-width:330px}

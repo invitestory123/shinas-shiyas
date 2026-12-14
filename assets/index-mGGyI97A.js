@@ -482,8 +482,8 @@ function DM(){
             delay:.1,
             className:"mt-10 flex flex-col items-center gap-1 text-center",
             children:[
-              z.jsx("p",{className:"text-[10px] uppercase tracking-[0.34em] text-[#8a7a68]",children:ft.groomsParents.label}),
-              z.jsx("p",{className:"mt-1 font-display text-2xl font-medium text-[#1a1814]",children:ft.groomsParents.names}),
+              z.jsx("p",{className:"parents-eyebrow",children:ft.groomsParents.label}),
+              z.jsx("p",{className:"mt-1 parents-name-serif",style:{fontSize:"1.3rem"},children:ft.groomsParents.names}),
               z.jsx("p",{className:"parents-addr-serif",children:ft.groomsParents.address})
             ]
           })
@@ -500,7 +500,8 @@ function DM(){
             z.jsx("p",{className:"my-1 font-script text-2xl text-[#8a7a68]",children:"with"}),
             z.jsx("h3",{className:"font-display text-2xl font-medium text-[#1a1814]",children:c.brideFull}),
             z.jsx("div",{className:"couple-card-divider"}),
-            z.jsx("p",{className:"parents-name-serif",children:c.brideParents}),
+            z.jsx("p",{className:"parents-eyebrow",children:c.brideParentsLabel||"Daughter of"}),
+            z.jsx("p",{className:"mt-1 parents-name-serif",children:c.brideParents}),
             z.jsx("p",{className:"parents-addr-serif",children:c.brideAddress})
           ]
         },c.id||idx))
